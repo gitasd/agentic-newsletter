@@ -10,7 +10,7 @@ import { Play, CheckCircle, HelpCircle, Send, Plus, Mic } from 'lucide-react';
 
 export default function App() {
   const { runs, selectedRun, selectRun, createRun, updateRunState, renameRun, pinRun, deleteRun, refreshRuns } = useRuns();
-  
+
   const { steps, currentStage, startStream, resumeStream, setCurrentStage: setStage } = useProcessingStream(
     selectedRun?.id,
     async (newStatus) => {
@@ -19,7 +19,7 @@ export default function App() {
       }
     }
   );
-  
+
   const { messages, typing, sendMessage } = useChat(selectedRun?.id);
   const [chatInput, setChatInput] = useState('');
   const [theme, setTheme] = useState('dark');
@@ -92,7 +92,7 @@ export default function App() {
     }
 
     if (activeTab === 'kg') {
-      return <div style={{ height: 'calc(100vh - 110px)', width: '100%' }}><GraphVisualizer /></div>;
+      return <div style={{ height: 'calc(100vh - 110px)', width: '100%' }}><GraphVisualizer theme={theme} /></div>;
     }
 
     if (activeTab === 'checkpointer') {
@@ -118,7 +118,7 @@ export default function App() {
       }}>
         {/* Messages Feed */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '20px', overflowY: 'auto', paddingBottom: '20px', width: '100%' }}>
-          
+
           {/* User's initial query bubble */}
           {renderRow(
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -228,8 +228,8 @@ export default function App() {
               <button style={{ color: 'var(--text-secondary)', display: 'flex', alignItems: 'center' }}>
                 <Plus size={20} />
               </button>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 placeholder="Write a message..."
                 value={chatInput}
                 onChange={e => setChatInput(e.target.value)}
@@ -248,7 +248,7 @@ export default function App() {
               <button style={{ color: 'var(--text-secondary)', display: 'flex', alignItems: 'center' }}>
                 <Mic size={18} />
               </button>
-              <button 
+              <button
                 onClick={handleSendChat}
                 style={{
                   color: 'var(--accent-teal)',

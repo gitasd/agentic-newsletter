@@ -760,20 +760,20 @@ export function Layout({
             <button 
               onClick={onToggleTheme}
               style={{
-                fontSize: '11px',
-                padding: '4px 10px',
-                borderRadius: 'var(--radius-md)',
+                fontSize: '14px',
+                padding: '5px 7px',
+                borderRadius: 'var(--radius-sm)',
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid var(--border-color)',
                 color: 'var(--text-primary)',
-                fontWeight: '600',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
+                justifyContent: 'center',
                 cursor: 'pointer'
               }}
+              data-tooltip="Switch Theme"
             >
-              {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+              {theme === 'light' ? '🌙' : '☀️'}
             </button>
             <span style={{
               fontSize: '11px',
